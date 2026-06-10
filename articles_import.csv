@@ -1,0 +1,11 @@
+name,reference,categorie,etat,quantite,localisation,description
+Laptop Dell Latitude 5520,IT-001,informatique,disponible,5,Bureau 2A,Ordinateur portable 15 pouces Intel i5
+Ecran Samsung 24 pouces,IT-002,informatique,disponible,8,Salle serveur,Ecran Full HD 24 pouces
+Casque audio Sony,IT-003,informatique,disponible,3,Bureau RH,Casque avec micro pour visioconference
+Clavier mecanique Logitech,IT-004,informatique,disponible,10,Stock IT,Clavier sans fil AZERTY
+Souris Logitech MX Master,IT-005,informatique,disponible,10,Stock IT,Souris ergonomique sans fil
+Casque de chantier 3M,EPI-001,epi,disponible,15,Entrepot A,Casque de protection norme CE
+Gilet fluorescent jaune,EPI-002,epi,disponible,20,Entrepot A,Gilet haute visibilite taille L
+Gants de protection cuir,EPI-003,epi,disponible,30,Entrepot B,Gants de manutention taille L
+Lunettes de protection,EPI-004,epi,disponible,12,Entrepot B,Lunettes anti-projection norme EN166
+Perceuse Bosch 18V,OUTIL-001,outillage,disponible,2,Atelier,Perceuse visseuse sans fil avec 2 batteries
