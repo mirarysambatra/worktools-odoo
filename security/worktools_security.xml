@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Odoo 19 : les champs 'category_id' et 'users' ont été supprimés de res.groups.
+        On crée uniquement les groupes avec name et implied_ids.
+    -->
+
+    <!-- Groupe : Utilisateur standard -->
+    <record id="group_worktools_user" model="res.groups">
+        <field name="name">Utilisateur WorkTools</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Groupe : Responsable / Manager -->
+    <record id="group_worktools_manager" model="res.groups">
+        <field name="name">Responsable WorkTools</field>
+        <field name="implied_ids" eval="[(4, ref('group_worktools_user'))]"/>
+    </record>
+
+</odoo>

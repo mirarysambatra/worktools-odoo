@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_worktools_demande_list" model="ir.ui.view">
+        <field name="name">worktools.demande.list</field>
+        <field name="model">worktools.demande</field>
+        <field name="arch" type="xml">
+            <list string="Demandes d'articles"
+                  decoration-warning="state == 'en_validation'"
+                  decoration-success="state in ('validee','attribuee')"
+                  decoration-danger="state == 'refusee'"
+                  decoration-muted="state == 'brouillon'">
+                <field name="name"/>
+                <field name="demandeur_id"/>
+                <field name="article_id"/>
+                <field name="quantite_demandee"/>
+                <field name="date_demande"/>
+                <field name="state"/>
+                <field name="validateur_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_worktools_demande_form" model="ir.ui.view">
+        <field name="name">worktools.demande.form</field>
+        <field name="model">worktools.demande</field>
+        <field name="arch" type="xml">
+            <form string="Demande d'Article">
+                <header>
+                    <button name="action_soumettre"
+                            string="Soumettre pour validation"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'brouillon'"/>
+
+                    <button name="action_valider"
+                            string="✓ Valider la demande"
+                            type="object"
+                            class="btn-success"
+                            groups="worktools.group_worktools_manager"
+                            invisible="state != 'en_validation'"/>
+
+                    <button name="action_refuser"
+                            string="✗ Refuser"
+                            type="object"
+                            class="btn-danger"
+                            groups="worktools.group_worktools_manager"
+                            invisible="state != 'en_validation'"/>
+
+                    <button name="action_attribuer"
+                            string="Attribuer l'article"
+                            type="object"
+                            class="btn-primary"
+                            groups="worktools.group_worktools_manager"
+                            invisible="state != 'validee'"/>
+
+                    <button name="action_remettre_brouillon"
+                            string="Remettre en brouillon"
+                            type="object"
+                            invisible="state in ('brouillon','attribuee')"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="brouillon,en_validation,validee,attribuee"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Référence de la demande"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Informations de la demande">
+                            <field name="demandeur_id"
+                                   readonly="state != 'brouillon'"/>
+                            <field name="date_demande" readonly="1"/>
+                        </group>
+                        <group string="Article demandé">
+                            <field name="article_id"
+                                   readonly="state != 'brouillon'"/>
+                            <field name="quantite_demandee"
+                                   readonly="state != 'brouillon'"/>
+                        </group>
+                    </group>
+
+                    <group string="Motif de la demande">
+                        <field name="motif" nolabel="1"
+                               readonly="state != 'brouillon'"
+                               placeholder="Expliquez pourquoi vous avez besoin de cet article..."/>
+                    </group>
+
+                    <group string="Décision" invisible="state in ('brouillon','en_validation')">
+                        <field name="validateur_id" readonly="1"/>
+                        <field name="date_validation" readonly="1"/>
+                        <field name="date_attribution" readonly="1"
+                               invisible="state != 'attribuee'"/>
+                        <field name="affectation_id" readonly="1"
+                               invisible="state != 'attribuee'"/>
+                        <field name="motif_refus" readonly="1"
+                               invisible="state != 'refusee'"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_worktools_demande_search" model="ir.ui.view">
+        <field name="name">worktools.demande.search</field>
+        <field name="model">worktools.demande</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher une demande">
+                <field name="name"/>
+                <field name="demandeur_id"/>
+                <field name="article_id"/>
+                
+                <filter string="Brouillons" name="brouillon"
+                        domain="[('state', '=', 'brouillon')]"/>
+                <filter string="En attente de validation" name="en_validation"
+                        domain="[('state', '=', 'en_validation')]"/>
+                <filter string="Validées" name="validee"
+                        domain="[('state', '=', 'validee')]"/>
+                <filter string="Attribuées" name="attribuee"
+                        domain="[('state', '=', 'attribuee')]"/>
+                <filter string="Refusées" name="refusee"
+                        domain="[('state', '=', 'refusee')]"/>
+                
+                <separator/>
+
+                <group>
+    <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+    <filter string="Demandeur" name="group_demandeur" context="{'group_by': 'demandeur_id'}"/>
+</group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_worktools_demande" model="ir.actions.act_window">
+        <field name="name">Demandes</field>
+        <field name="res_model">worktools.demande</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_worktools_demande_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre première demande d'article !
+            </p>
+            <p>
+                Soumettez une demande qui sera validée par votre responsable.
+            </p>
+        </field>
+    </record>
+
+</odoo>

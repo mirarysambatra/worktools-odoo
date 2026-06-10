@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_worktools_article_user,worktools.article.user,model_worktools_article,worktools.group_worktools_user,1,0,0,0
+access_worktools_article_manager,worktools.article.manager,model_worktools_article,worktools.group_worktools_manager,1,1,1,1
+access_worktools_affectation_user,worktools.affectation.user,model_worktools_affectation,worktools.group_worktools_user,1,0,0,0
+access_worktools_affectation_manager,worktools.affectation.manager,model_worktools_affectation,worktools.group_worktools_manager,1,1,1,1
+access_worktools_demande_user,worktools.demande.user,model_worktools_demande,worktools.group_worktools_user,1,1,1,0
+access_worktools_demande_manager,worktools.demande.manager,model_worktools_demande,worktools.group_worktools_manager,1,1,1,1

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_worktools_root"
+              name="WorkTools"
+              sequence="50"
+              groups="worktools.group_worktools_user"/>
+
+    <menuitem id="menu_worktools_articles"
+              name="Articles"
+              parent="menu_worktools_root"
+              sequence="10"
+              groups="worktools.group_worktools_user"/>
+
+    <menuitem id="menu_worktools_article_list"
+              name="Liste des articles"
+              parent="menu_worktools_articles"
+              action="action_worktools_article"
+              sequence="10"
+              groups="worktools.group_worktools_user"/>
+
+    <menuitem id="menu_worktools_affectations"
+              name="Affectations"
+              parent="menu_worktools_root"
+              sequence="20"
+              groups="worktools.group_worktools_user"/>
+
+    <menuitem id="menu_worktools_affectation_list"
+              name="Liste des affectations"
+              parent="menu_worktools_affectations"
+              action="action_worktools_affectation"
+              sequence="10"
+              groups="worktools.group_worktools_user"/>
+
+    <menuitem id="menu_worktools_demandes"
+              name="Demandes"
+              parent="menu_worktools_root"
+              sequence="30"
+              groups="worktools.group_worktools_user"/>
+
+    <menuitem id="menu_worktools_demande_list"
+              name="Mes demandes"
+              parent="menu_worktools_demandes"
+              action="action_worktools_demande"
+              sequence="10"
+              groups="worktools.group_worktools_user"/>
+
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Séquence pour les numéros d'affectation : AFF/2024/0001 -->
+    <record id="seq_worktools_affectation" model="ir.sequence">
+        <field name="name">Séquence Affectation WorkTools</field>
+        <field name="code">worktools.affectation</field>
+        <field name="prefix">AFF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+    </record>
+
+    <!-- Séquence pour les références de demandes : DEM/2024/0001 -->
+    <record id="seq_worktools_demande" model="ir.sequence">
+        <field name="name">Séquence Demande WorkTools</field>
+        <field name="code">worktools.demande</field>
+        <field name="prefix">DEM/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+    </record>
+</odoo>

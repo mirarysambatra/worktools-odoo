@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_worktools_affectation_list" model="ir.ui.view">
+        <field name="name">worktools.affectation.list</field>
+        <field name="model">worktools.affectation</field>
+        <field name="arch" type="xml">
+            <list string="Affectations"
+                  decoration-success="statut == 'en_cours'"
+                  decoration-muted="statut == 'restitue'">
+                <field name="numero"/>
+                <field name="article_id"/>
+                <field name="collaborateur_id"/>
+                <field name="quantite_affectee"/>
+                <field name="date_affectation"/>
+                <field name="date_restitution"/>
+                <field name="statut"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_worktools_affectation_form" model="ir.ui.view">
+        <field name="name">worktools.affectation.form</field>
+        <field name="model">worktools.affectation</field>
+        <field name="arch" type="xml">
+            <form string="Affectation d'Article">
+                <header>
+                    <button name="action_affecter" string="Confirmer l'affectation"
+                            type="object" class="btn-primary"
+                            invisible="statut != 'en_cours' or article_etat in ('hs','perdu','vendu')"/>
+                    <button name="action_restituer" string="Restituer l'article"
+                            type="object" class="btn-warning"
+                            invisible="statut != 'en_cours'"/>
+                    <field name="statut" widget="statusbar"
+                           statusbar_visible="en_cours,restitue"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="numero" string="Numéro d'affectation"/>
+                        <h1>
+                            <field name="numero" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Article affecté">
+                            <field name="article_id"
+                                   domain="[('etat', 'not in', ['hs','perdu','vendu'])]"/>
+                            <field name="article_etat" readonly="1"/>
+                            <field name="quantite_affectee"/>
+                        </group>
+                        <group string="Collaborateur">
+                            <field name="collaborateur_id"/>
+                            <field name="date_affectation"/>
+                            <field name="date_restitution"/>
+                        </group>
+                    </group>
+
+                    <group string="Notes / Observations">
+                        <field name="notes" nolabel="1"
+                               placeholder="État de l'article lors de l'affectation, remarques..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_worktools_affectation_search" model="ir.ui.view">
+        <field name="name">worktools.affectation.search</field>
+        <field name="model">worktools.affectation</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher une affectation">
+                <field name="numero"/>
+                <field name="article_id"/>
+                <field name="collaborateur_id"/>
+                
+                <filter string="En cours" name="en_cours"
+                        domain="[('statut', '=', 'en_cours')]"/>
+                <filter string="Restitués" name="restitue"
+                        domain="[('statut', '=', 'restitue')]"/>
+                
+                <separator/>
+              <group>
+    <filter string="Collaborateur" name="group_collaborateur" context="{'group_by': 'collaborateur_id'}"/>
+    <filter string="Article" name="group_article" context="{'group_by': 'article_id'}"/>
+</group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_worktools_affectation" model="ir.actions.act_window">
+        <field name="name">Affectations</field>
+        <field name="res_model">worktools.affectation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_worktools_affectation_search"/>
+        <field name="context">{'search_default_en_cours': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre première affectation !
+            </p>
+            <p>
+                Attribuez des articles à vos collaborateurs et suivez l'historique.
+            </p>
+        </field>
+    </record>
+
+</odoo>
